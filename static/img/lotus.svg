@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Лотос HareCrypta">
+  <defs>
+    <linearGradient id="lo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22075B"/><stop offset="1" stop-color="#4B1C9A"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0365A0"/><stop offset="1" stop-color="#84CBCD"/></linearGradient>
+    <linearGradient id="em" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0B6E55"/><stop offset="1" stop-color="#2FBF8F"/></linearGradient>
+  </defs>
+  <path d="M4 40 C14 50 26 52 32 52 C38 52 50 50 60 40 C50 46 40 46 32 46 C24 46 14 46 4 40Z" fill="url(#lo)"/>
+  <path d="M8 30 C12 42 22 48 32 48 C22 42 16 36 8 30Z" fill="url(#lo)"/>
+  <path d="M56 30 C52 42 42 48 32 48 C42 42 48 36 56 30Z" fill="url(#lo)"/>
+  <path d="M15 20 C14 34 22 44 32 47 C26 38 22 30 15 20Z" fill="url(#mid)"/>
+  <path d="M49 20 C50 34 42 44 32 47 C38 38 42 30 49 20Z" fill="url(#mid)"/>
+  <path d="M24 13 C20 28 25 40 32 46 C30 34 29 24 24 13Z" fill="url(#em)"/>
+  <path d="M40 13 C44 28 39 40 32 46 C34 34 35 24 40 13Z" fill="url(#em)"/>
+  <path d="M32 6 C26 18 26 34 32 45 C38 34 38 18 32 6Z" fill="url(#mid)"/>
+  <path d="M32 14 L32 44" stroke="#C38D3E" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="32" cy="13" r="1.8" fill="#FDE467"/>
+</svg>
