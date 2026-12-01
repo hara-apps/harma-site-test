@@ -132,10 +132,24 @@
     if (!/^\/[a-z0-9\-\/]*$/.test(next)) next = '/kabinet/';
     location.href = B + next + (next.indexOf('#') < 0 && next !== '/kabinet/' ? '#try' : '');
   };
-  function loginBox() {
+  // вход ссылкой из бота (слово «сайт» в личке): одноразовый код во фрагменте адреса -> сессия
+  async function codeLogin(box) {
+    var m = (location.hash || '').match(/(?:^#|&)c=([0-9a-f]{32})/);
+    if (!m) return false;
+    history.replaceState(null, '', location.pathname + location.search);   // код не остаётся в адресе
+    box.innerHTML = '<p class="status">Вхожу по ссылке из бота…</p>';
+    var r = await fetch(API + '/api/code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: m[1] }) })
+      .then(function (x) { return x.json(); }).catch(function () { return { ok: false, why: 'сеть не ответила' }; });
+    if (!r.ok) { box.innerHTML = '<p class="err">' + esc(r.why || 'вход не удался') + '</p>'; return false; }
+    store.set('harma.tok', r.token); store.set('harma.name', r.name || ''); store.set('harma.photo', '');
+    location.href = B + '/kabinet/';
+    return true;
+  }
+  async function loginBox() {
     var box = $('#login-box');
     if (!box) return;
     if (!API) { box.innerHTML = '<p class="err">Вход ещё не подключён: API сайта не выложен.</p>'; return; }
+    if (await codeLogin(box)) return;
     box.innerHTML = '<p>Нажми кнопку - Telegram спросит, пускать ли сайт. Бот получит право писать тебе: туда же придут результаты.</p>';
     var s = document.createElement('script');
     s.async = true; s.src = 'https://telegram.org/js/telegram-widget.js?22';
@@ -143,6 +157,8 @@
     s.setAttribute('data-radius', '12'); s.setAttribute('data-onauth', 'harmaAuth(user)');
     s.setAttribute('data-request-access', 'write');
     box.appendChild(s);
+    box.insertAdjacentHTML('beforeend', '<p class="mut small">Или напиши боту «сайт» - пришлёт ссылку, которая сразу откроет кабинет: ' +
+      '<a href="' + TG + '?start=site_login" rel="noopener" data-tobot="login">открыть бота</a>.</p>');
   }
 
   // ── панели инструментов ──
