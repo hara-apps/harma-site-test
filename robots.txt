@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /kabinet/
+Disallow: /vhod/
+
+Sitemap: https://test.harma.ru/sitemap.xml
