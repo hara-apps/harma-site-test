@@ -1,4 +1,4 @@
-/* harma.ru - клиент сайта Гробовщика. Ванильный JS, без сборщика.
+/* harma.com.ru - клиент сайта Гробовщика. Ванильный JS, без сборщика.
    Текст страниц уже в HTML (SEO без JS); здесь только то, что требует входа: панель «Попробовать»,
    кабинет, чат, лента. Вся работа - у бота (site_bridge.py) через API сайта (worker/site.js). */
 (function () {
@@ -150,6 +150,17 @@
     if (!box) return;
     if (!API) { box.innerHTML = '<p class="err">Вход ещё не подключён: API сайта не выложен.</p>'; return; }
     if (await codeLogin(box)) return;
+    // ВХОД TELEGRAM БЕЗ ВСПЛЫВАЮЩЕГО ОКНА: кнопка входа в боте (login_url) и режим виджета с переходом
+    // приносят ту же подписанную запись, что и виджет, только в адресе (?id=…&auth_date=…&hash=…).
+    // Берём ровно поля Telegram: чужой параметр в адресе сломал бы строку проверки подписи.
+    var q = new URLSearchParams(location.search);
+    if (q.get('hash') && q.get('id') && q.get('auth_date')) {
+      var u = {};
+      ['id', 'first_name', 'last_name', 'username', 'photo_url', 'auth_date', 'hash'].forEach(function (k) { if (q.get(k) != null) u[k] = q.get(k); });
+      history.replaceState(null, '', location.pathname);   // подпись не остаётся в адресе
+      box.innerHTML = '';
+      return window.harmaAuth(u);
+    }
     box.innerHTML = '<p>Нажми кнопку - Telegram спросит, пускать ли сайт. Бот получит право писать тебе: туда же придут результаты.</p>';
     var s = document.createElement('script');
     s.async = true; s.src = 'https://telegram.org/js/telegram-widget.js?22';

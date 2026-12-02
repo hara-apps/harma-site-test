@@ -3,4 +3,4 @@ Allow: /
 Disallow: /kabinet/
 Disallow: /vhod/
 
-Sitemap: https://test.harma.ru/sitemap.xml
+Sitemap: https://test.harma.com.ru/sitemap.xml
